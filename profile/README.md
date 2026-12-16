@@ -71,7 +71,7 @@ We test on two levels. Every repository runs its own CI, and the nightly build o
 
 ### Repository CI
 
-The Status column shows the latest result of each repository's own CI workflow, run on the branch given. The image column names the IIC-OSIC-TOOLS container the workflow runs in: `latest` is the most recent release (`hpretl/iic-osic-tools:latest`), `nightly` is the image of the last nightly build (`ghcr.io/iic-jku/iic-osic-tools:nightly`), and none means the workflow installs its tools itself.
+The Status column shows the latest result of each repository's own CI workflow, run on the branch given. The checks of IHP-Open-PDK run only on pull requests, so its row links to those runs. The image column names the IIC-OSIC-TOOLS container the workflow runs in: `latest` is the most recent release (`hpretl/iic-osic-tools:latest`), `nightly` is the image of the last nightly build (`ghcr.io/iic-jku/iic-osic-tools:nightly`), and none means the workflow installs its tools itself.
 
 <!--
 When the sky130A and gf180mcuD templates go public, replace their "(public soon)" status cells with:
