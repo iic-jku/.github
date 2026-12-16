@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="t d">
+  <title id="t">Regression tests: which repository is tested on which branch, with which image, and when</title>
+  <desc id="d">Upstream tools and PDKs, the dev branch of IHP-Open-PDK and our own tools KPEX, snp2le, chipify and PREP-IC go into the nightly image of IIC-OSIC-TOOLS, built Sunday to Thursday from next_release. IHP-Open-PDK and our tools also run their own CI without the image. The integration tests run on the nightly image on AMD64 and ARM64: own tests of the tools, PDKs and SAK scripts, clones of the next_release branch of the IHP chip templates, TinyWhisper, SPARX and VLSI Design, and clones of the main branch of open-pdks-regression-tests and Analog Circuit Design. A red night opens an issue, a green night opens a pull request with the new versions into next_release, which becomes the latest image at the monthly release. The CI of open-pdks-regression-tests runs on the nightly image. The CI of the chip templates, TinyWhisper, SPARX, Analog Circuit Design and VLSI Design runs on the latest image.</desc>
+
+  <!-- Arrow tips sit on the box outline: refX 6 puts the tip 6 px past the line end, so a line stops 6 px short of the edge. A dot marks a junction. -->
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1099" height="599" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <g font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+
+    <!-- title band -->
+    <text x="24" y="46" font-size="22" font-weight="700" fill="#0f172a">Regression tests</text>
+    <text x="204" y="45" font-size="15" fill="#475569">which repository is tested on which branch, with which image, and when</text>
+
+    <!-- what goes into the nightly image -->
+    <g fill="#f1f5f9" stroke="#475569" stroke-width="2">
+      <rect x="24" y="80" width="228" height="84" rx="10"/>
+      <rect x="24" y="184" width="228" height="84" rx="10"/>
+      <rect x="24" y="288" width="228" height="84" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="15" font-weight="700" fill="#0f172a">
+        <text x="138" y="119">Upstream tools and PDKs</text>
+        <text x="138" y="212">IHP-Open-PDK <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="13.5">dev</tspan></text>
+        <text x="138" y="316">Our tools</text>
+      </g>
+      <g font-size="12.5" fill="#475569">
+        <text x="138" y="140">latest versions</text>
+        <text x="138" y="232">own CI on pull requests:</text>
+        <text x="138" y="250">DRC, LVS, PCells, IO, SRAM</text>
+        <text x="138" y="336">KPEX &#183; snp2le &#183; chipify &#183; PREP-IC</text>
+        <text x="138" y="354">own CI: software tests</text>
+      </g>
+    </g>
+
+    <!-- the two images -->
+    <g fill="#f0f9ff" stroke="#0369a1" stroke-width="2">
+      <rect x="304" y="170" width="172" height="112" rx="10"/>
+      <rect x="918" y="436" width="158" height="104" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="16" font-weight="700" fill="#0c4a6e">
+        <text x="390" y="202"><tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="15">nightly</tspan> image</text>
+        <text x="997" y="482"><tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="15">latest</tspan> image</text>
+      </g>
+      <g font-size="12.5" fill="#0369a1">
+        <text x="390" y="225">Sunday to Thursday</text>
+        <text x="390" y="243">from <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="12">next_release</tspan></text>
+        <text x="390" y="261">and the new versions</text>
+        <text x="997" y="505">monthly release</text>
+      </g>
+    </g>
+
+    <!-- test groups -->
+    <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5">
+      <rect x="522" y="80" width="350" height="292" rx="14"/>
+      <rect x="24" y="404" width="452" height="172" rx="14"/>
+      <rect x="522" y="404" width="350" height="172" rx="14"/>
+    </g>
+    <g font-size="14" font-weight="700" fill="#6d28d9">
+      <text x="538" y="106">IIC-OSIC-TOOLS integration tests</text>
+      <text x="40" y="430">Repository CI on the nightly image</text>
+      <text x="538" y="430">Repository CI on the latest image</text>
+    </g>
+    <text x="856" y="106" text-anchor="end" font-size="12" fill="#64748b">AMD64, ARM64</text>
+
+    <g fill="#f5f3ff" stroke="#7c3aed" stroke-width="2">
+      <rect x="538" y="120" width="318" height="64" rx="10"/>
+      <rect x="538" y="196" width="318" height="82" rx="10"/>
+      <rect x="538" y="290" width="318" height="64" rx="10"/>
+      <rect x="40" y="444" width="420" height="116" rx="10"/>
+      <rect x="538" y="444" width="318" height="52" rx="10"/>
+      <rect x="538" y="508" width="318" height="52" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="14" font-weight="700" fill="#4c1d95">
+        <text x="697" y="147">Own tests</text>
+        <text x="697" y="220">Clones of <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="13">next_release</tspan></text>
+        <text x="697" y="314">Clones of <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="13">main</tspan></text>
+        <text x="250" y="477">open-pdks-regression-tests</text>
+        <text x="697" y="466">AMS chip templates &#183; TinyWhisper &#183; SPARX</text>
+        <text x="697" y="530">Analog Circuit Design &#183; VLSI Design</text>
+      </g>
+      <g font-size="12.5" fill="#6d28d9">
+        <text x="697" y="167">tools, PDKs and SAK scripts of the image</text>
+        <text x="697" y="241">IHP chip templates &#183; TinyWhisper &#183; SPARX</text>
+        <text x="697" y="260">VLSI Design</text>
+        <text x="697" y="336">open-pdks-regression-tests &#183; Analog Circuit Design</text>
+        <text x="250" y="499">DRC, LVS and PEX tools on small test cells</text>
+        <text x="250" y="518">ihp-sg13g2 &#183; ihp-sg13cmos5l &#183; gf180mcuD &#183; sky130A</text>
+        <text x="250" y="537">push and pull request to <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="12">main</tspan></text>
+        <text x="697" y="485">chip build and verification, push to <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="12">main</tspan></text>
+        <text x="697" y="549">course examples, push and pull request to <tspan font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="12">main</tspan></text>
+      </g>
+    </g>
+
+    <!-- result of a night -->
+    <rect x="918" y="120" width="158" height="84" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+    <rect x="918" y="256" width="158" height="104" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="997" y="158" font-size="15" font-weight="700" fill="#9f1239">Red night</text>
+      <text x="997" y="179" font-size="12.5" fill="#be123c">opens an issue</text>
+      <text x="997" y="287" font-size="15" font-weight="700" fill="#166534">Green night</text>
+      <g font-size="12.5" fill="#15803d">
+        <text x="997" y="308">pull request with the</text>
+        <text x="997" y="326">new versions into</text>
+        <text x="997" y="343" font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="12">next_release</text>
+      </g>
+    </g>
+
+    <!-- edges -->
+    <g fill="none" stroke="#64748b" stroke-width="2">
+      <!-- inputs into the nightly image -->
+      <path d="M253,122 H270 Q278,122 278,130 V322 Q278,330 270,330 H253"/>
+      <line x1="253" y1="226" x2="298" y2="226" marker-end="url(#a)"/>
+      <!-- nightly image to the integration tests and to the CI that uses it -->
+      <line x1="477" y1="226" x2="516" y2="226" marker-end="url(#a)"/>
+      <line x1="390" y1="283" x2="390" y2="398" marker-end="url(#a)"/>
+      <!-- result of the integration tests -->
+      <line x1="873" y1="162" x2="912" y2="162" marker-end="url(#a)"/>
+      <line x1="873" y1="308" x2="912" y2="308" marker-end="url(#a)"/>
+      <!-- release and the CI on the latest image -->
+      <line x1="997" y1="361" x2="997" y2="430" marker-end="url(#a)"/>
+      <line x1="917" y1="488" x2="878" y2="488" marker-end="url(#a)"/>
+    </g>
+    <circle cx="278" cy="226" r="4.5" fill="#64748b"/>
+  </g>
+</svg>
