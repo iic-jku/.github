@@ -18,6 +18,7 @@ We build open-source tools, chip design templates with tutorials, course materia
 | [**snp2le**](https://github.com/iic-jku/snp2le) | Converts Touchstone S-parameter files into lumped-element netlists for ngspice, VACASK and Xyce (GUI and CLI) | [PyPI](https://pypi.org/project/snp2le/) · [Zenodo](https://doi.org/10.5281/zenodo.21189545) |
 | [**chipify**](https://github.com/iic-jku/chipify) | Automates mismatch and Monte Carlo simulations, parameter sweeps and yield analysis with Xschem and ngspice (GUI and CLI) | [chipify.io](https://chipify.io/) · [PyPI](https://pypi.org/project/chipify/) · [Examples](https://github.com/iic-jku/chipify-examples) |
 | [**PREP-IC**](https://github.com/iic-jku/prep-ic) | Pinout, Ring and Early floorplan Planner for ICs: plans pad rings and pinouts, sizes the die from the pads and macros, and exports the LibreLane pad ring configuration (GUI and Python API) | [PyPI](https://pypi.org/project/prep-ic/) · [Zenodo](https://doi.org/10.5281/zenodo.23963620) |
+| [**romgen**](https://github.com/iic-jku/romgen) | Generates mask ROM macros for IHP SG13G2 and SG13CMOS5L from a binary file, with all views for LibreLane (GDS, LEF, Liberty, Verilog, CDL, SPICE) and an independent checker that every view holds the content of the file (CLI, alpha) | [User guide](https://github.com/iic-jku/romgen/blob/main/docs/user-guide.md) · [PyPI](https://pypi.org/project/romgen/) |
 
 ## Templates & Tutorials
 
@@ -71,7 +72,7 @@ We test on two levels. Every repository runs its own CI, and the nightly build o
 
 ### Repository CI
 
-The Status column shows the latest result of each repository's own CI workflow, run on the branch given. The checks of IHP-Open-PDK run only on pull requests, so its row links to those runs. The image column names the IIC-OSIC-TOOLS container the workflow runs in: `latest` is the most recent release (`hpretl/iic-osic-tools:latest`), `nightly` is the image of the last nightly build (`ghcr.io/iic-jku/iic-osic-tools:nightly`), and none means the workflow installs its tools itself.
+The Status column shows the latest result of each repository's own CI workflow, run on the branch given. The checks of IHP-Open-PDK run only on pull requests, so its row links to those runs. The image column names the IIC-OSIC-TOOLS container the workflow runs in: `latest` is the most recent release (`hpretl/iic-osic-tools:latest`), a tag such as `2026.12` is that release, `nightly` is the image of the last nightly build (`ghcr.io/iic-jku/iic-osic-tools:nightly`), and none means the workflow installs its tools itself.
 
 <!--
 When the sky130A and gf180mcuD templates go public, replace their "(public soon)" status cells with:
@@ -96,6 +97,7 @@ When the sky130A and gf180mcuD templates go public, replace their "(public soon)
 | [snp2le](https://github.com/iic-jku/snp2le) | Unit and GUI tests | Push and pull request | `main` | none | [![tests](https://img.shields.io/github/actions/workflow/status/iic-jku/snp2le/tests.yml?branch=main&label=tests)](https://github.com/iic-jku/snp2le/actions/workflows/tests.yml) |
 | [chipify](https://github.com/iic-jku/chipify) | Unit tests | Push and pull request | `master` | none | [![tests](https://img.shields.io/github/actions/workflow/status/iic-jku/chipify/ci.yml?branch=master&label=tests)](https://github.com/iic-jku/chipify/actions/workflows/ci.yml) |
 | [PREP-IC](https://github.com/iic-jku/prep-ic) | Unit and GUI tests | Push and pull request | `main` | none | [![tests](https://img.shields.io/github/actions/workflow/status/iic-jku/prep-ic/tests.yml?branch=main&label=tests)](https://github.com/iic-jku/prep-ic/actions/workflows/tests.yml) |
+| [romgen](https://github.com/iic-jku/romgen) | Unit, mutation and LVS tests, and a ROM build with DRC, LVS and content check for ihp-sg13g2 and ihp-sg13cmos5l | Push and pull request, manual | `main` | `2026.12` (pinned) | [![tests](https://img.shields.io/github/actions/workflow/status/iic-jku/romgen/ci.yml?branch=main&label=tests)](https://github.com/iic-jku/romgen/actions/workflows/ci.yml) |
 
 ### IIC-OSIC-TOOLS Nightly Regression
 
