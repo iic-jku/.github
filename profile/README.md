@@ -81,7 +81,7 @@ When the sky130A and gf180mcuD templates go public, replace their "(public soon)
 
 | Repository | What runs | Trigger | Branch | IIC-OSIC-TOOLS image | Status |
 | ---------- | --------- | ------- | ------ | -------------------- | ------ |
-| [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) | Nightly image build with the latest tool versions and 78 integration tests on AMD64 and ARM64 (see [below](#iic-osic-tools-nightly-regression)) | Sunday to Thursday at 23:00 UTC, skipped when nothing changed since the last green night, but at least every 6 days, manual | `next_release` | `nightly`, built in the same run | [![nightly](https://img.shields.io/github/actions/workflow/status/iic-jku/IIC-OSIC-TOOLS/nightly.yaml?branch=main&label=nightly)](https://github.com/iic-jku/IIC-OSIC-TOOLS/actions/workflows/nightly.yaml) |
+| [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) | Nightly image build with the latest tool versions and 87 integration tests on AMD64 and ARM64 (see [below](#iic-osic-tools-nightly-regression)) | Sunday to Thursday at 23:00 UTC, skipped when nothing changed since the last green night, but at least every 6 days, manual | `next_release` | `nightly`, built in the same run | [![nightly](https://img.shields.io/github/actions/workflow/status/iic-jku/IIC-OSIC-TOOLS/nightly.yaml?branch=main&label=nightly)](https://github.com/iic-jku/IIC-OSIC-TOOLS/actions/workflows/nightly.yaml) |
 | [open-pdks-regression-tests](https://github.com/iic-jku/open-pdks-regression-tests) ([Zenodo](https://doi.org/10.5281/zenodo.24500600)) | One workflow per PDK (ihp-sg13g2, ihp-sg13cmos5l, gf180mcuD, sky130A): `make regression` (DRC, LVS and PEX), then `make pex-bench` | Push and pull request (documentation changes excepted), manual | `main` | `nightly` (selectable in a manual run) | [![ihp-sg13g2](https://img.shields.io/github/actions/workflow/status/iic-jku/open-pdks-regression-tests/regression-ihp-sg13g2.yml?branch=main&label=ihp-sg13g2)](https://github.com/iic-jku/open-pdks-regression-tests/actions/workflows/regression-ihp-sg13g2.yml) [![ihp-sg13cmos5l](https://img.shields.io/github/actions/workflow/status/iic-jku/open-pdks-regression-tests/regression-ihp-sg13cmos5l.yml?branch=main&label=ihp-sg13cmos5l)](https://github.com/iic-jku/open-pdks-regression-tests/actions/workflows/regression-ihp-sg13cmos5l.yml) [![gf180mcuD](https://img.shields.io/github/actions/workflow/status/iic-jku/open-pdks-regression-tests/regression-gf180mcuD.yml?branch=main&label=gf180mcuD)](https://github.com/iic-jku/open-pdks-regression-tests/actions/workflows/regression-gf180mcuD.yml) [![sky130A](https://img.shields.io/github/actions/workflow/status/iic-jku/open-pdks-regression-tests/regression-sky130A.yml?branch=main&label=sky130A)](https://github.com/iic-jku/open-pdks-regression-tests/actions/workflows/regression-sky130A.yml) |
 | [ihp-sg13g2-ams-chip-template](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template) | `make regression`: simulation, DRC, LVS and PEX of the analog macro, RTL-to-GDS flow of the digital macro and of the chip | Push to `main`, manual | `main` | `latest` | [![regression](https://img.shields.io/github/actions/workflow/status/iic-jku/ihp-sg13g2-ams-chip-template/regression.yml?branch=main&label=regression)](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template/actions/workflows/regression.yml) |
 | [ihp-sg13cmos5l-ams-chip-template](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template) | `make regression`: simulation, DRC, LVS and PEX of the analog macro, RTL-to-GDS flow of the digital macro and of the chip | Push to `main`, manual | `main` | `latest` | [![regression](https://img.shields.io/github/actions/workflow/status/iic-jku/ihp-sg13cmos5l-ams-chip-template/regression.yml?branch=main&label=regression)](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/actions/workflows/regression.yml) |
@@ -99,7 +99,7 @@ When the sky130A and gf180mcuD templates go public, replace their "(public soon)
 
 ### IIC-OSIC-TOOLS Nightly Regression
 
-Every night from Sunday to Thursday, IIC-OSIC-TOOLS builds its `next_release` branch with the latest tool versions as `ghcr.io/iic-jku/iic-osic-tools:nightly` and runs the [78 integration tests](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/next_release/_tests/TESTS.md) on AMD64 and ARM64. These tests clone our other repositories on the branch given here:
+Every night from Sunday to Thursday, IIC-OSIC-TOOLS builds its `next_release` branch with the latest tool versions as `ghcr.io/iic-jku/iic-osic-tools:nightly` and runs the [87 integration tests](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/next_release/_tests/TESTS.md) on AMD64 and ARM64. These tests clone our other repositories on the branch given here:
 
 | Repository | Branch | Tests |
 | ---------- | ------ | ----- |
@@ -115,13 +115,14 @@ The PDK coverage of the nightly regression, by test ID:
 
 | Area | sky130A | gf180mcuD | ihp-sg13g2 | ihp-sg13cmos5l | ics55 | asap7 | TR-1um |
 | ---- | :-----: | :-------: | :--------: | :------------: | :---: | :---: | :----: |
-| Digital flow (LibreLane, OpenROAD) | 01, 07 | 04, 53, 67 | 10, 18, 76 | 19, 76 | 59 | 62 | – |
+| Digital flow (LibreLane, OpenROAD) | 01, 07 | 04, 53, 67 | 10, 18, 76 | 19, 76 | 59, 83 | 62 | – |
+| ROM macro generation (romgen) | – | – | 88 | 88 | – | – | – |
 | Gate-level simulation of standard cells (Icarus Verilog) | 66 | – | 52 | 52 | – | – | – |
 | Analog simulation (ngspice, Xyce, VACASK) | 06 | 14 | 05, 11, 36, 45, 74 | 29, 36 | – | 60, 63, 65 | 77 |
 | EM simulation (Palace) | – | – | 43 | – | – | – | – |
-| DRC, LVS and PEX | 02, 23–25, 55, 79 | 23–25 | 23–25, 51, 54 | 23–25 | 59 | 61, 62, 64, 65 | 77 |
+| DRC, LVS and PEX | 02, 23–25, 55, 79 | 23–25 | 23–25, 51, 54 | 23–25 | 59, 83 | 61, 62, 64, 65 | 77 |
 | Via redundancy and current density | 71, 72 | 71, 72 | 71, 72 | – | – | – | – |
-| Layout inspection and rendering | – | – | 56, 58 | – | – | 64 | – |
+| Layout inspection and rendering | – | – | 56, 58, 86 | 86 | – | 64 | – |
 | KLayout PCells, cell libraries, initial technology and GUI DRC/LVS | 27, 78 | 27, 78 | 27, 34, 38, 78 | 27, 34, 38, 78 | 78 | 65, 78 | 78 |
 | open-pdks regression (DRC, LVS, PEX) | 48 | 47 | 26 | 31 | – | – | – |
 | open-pdks PEX bench (Magic, KPEX) | 35 | 35 | 35 | 35 | – | – | – |
@@ -129,7 +130,7 @@ The PDK coverage of the nightly regression, by test ID:
 | Chip projects | – | – | 22 (SPARX), 28 (TinyWhisper) | – | – | – | – |
 | Courses | – | – | – | 21 (Analog Circuit Design), 49 (VLSI Design) | – | – | – |
 
-Further tests cover PDK-independent tools, such as the Python packages, LibreLane's Python API, the RISC-V toolchain, Chisel, Veryl, Verilator with UVM and FST tracing, FPGA flows, KQCircuits and mixed-signal co-simulation.
+Further tests cover PDK-independent tools, such as the Python packages, LibreLane's Python API, the RISC-V toolchain, Chisel, Veryl, Verilator with UVM and FST tracing, FPGA flows, KQCircuits, mixed-signal co-simulation, the BSIM4 model of ngspice, the SAK helper scripts and the container start-up on a shared network.
 
 ## More
 
